@@ -1,65 +1,710 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Brand, BrandMark } from "@/app/components/brand";
+import { Icon, type IconName } from "@/app/components/icons";
+
+const platformFeatures: Array<{
+  icon: IconName;
+  eyebrow: string;
+  title: string;
+  description: string;
+}> = [
+  {
+    icon: "book",
+    eyebrow: "Course-aware",
+    title: "Everything starts with the course.",
+    description:
+      "Lectures, readings, assignments, labs, and exams stay connected to the same learning outcomes and trusted source material.",
+  },
+  {
+    icon: "sparkles",
+    eyebrow: "Session-driven",
+    title: "Always know what comes next.",
+    description:
+      "AIU turns a semester into a clear sequence of sessions, checkpoints, due work, and practical milestones.",
+  },
+  {
+    icon: "target",
+    eyebrow: "Built for mastery",
+    title: "From big picture to real systems.",
+    description:
+      "Objectives stay visible as you move from concepts to source-level examples, hands-on work, and measurable outcomes.",
+  },
+];
+
+const coursePieces = [
+  { label: "Lectures", value: "48", tone: "blue" },
+  { label: "Hands-on labs", value: "24", tone: "amber" },
+  { label: "Course weeks", value: "24", tone: "violet" },
+  { label: "Module arcs", value: "08", tone: "mint" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="min-h-screen overflow-hidden bg-[#fbfaf7] text-[#172033]">
+      <header className="relative z-50 border-b border-[#172033]/[0.07] bg-[#fbfaf7]/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between px-5 sm:px-8">
+          <Brand />
+          <nav
+            className="hidden items-center gap-8 text-[13px] font-semibold text-[#5e6677] lg:flex"
+            aria-label="Main navigation"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <a href="#how-it-works" className="transition hover:text-[#172033]">
+              How it works
+            </a>
+            <a href="#inside" className="transition hover:text-[#172033]">
+              Inside the classroom
+            </a>
+            <a href="#course" className="transition hover:text-[#172033]">
+              Example course
+            </a>
+          </nav>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              href="/signin"
+              className="grid size-10 place-items-center rounded-xl text-[13px] font-semibold text-[#3e4657] transition hover:bg-white sm:flex sm:w-auto sm:px-4"
+              aria-label="Sign in"
+            >
+              <Icon name="user" className="size-[18px] sm:hidden" />
+              <span className="hidden sm:inline">Sign in</span>
+            </Link>
+            <Link
+              href="/signup"
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#172033] px-4 text-[13px] font-semibold text-white shadow-[0_8px_22px_rgba(23,32,51,0.18)] transition hover:-translate-y-0.5 hover:bg-[#25314a]"
+            >
+              <span className="sm:hidden">Explore</span>
+              <span className="hidden sm:inline">Explore AIU</span>
+              <Icon name="arrow-right" className="size-4" />
+            </Link>
+          </div>
         </div>
+      </header>
+
+      <main>
+        <section className="relative">
+          <div className="pointer-events-none absolute left-[-180px] top-12 size-[460px] rounded-full bg-[#f4b84b]/10 blur-3xl" />
+          <div className="pointer-events-none absolute right-[-120px] top-[-140px] size-[540px] rounded-full bg-[#5367ff]/10 blur-3xl" />
+          <div className="mx-auto grid max-w-[1240px] items-center gap-14 px-5 pb-24 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[0.88fr_1.12fr] lg:gap-10 lg:pb-32 lg:pt-28">
+            <div className="relative z-10 max-w-[600px]">
+              <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#4557f6]/15 bg-[#4557f6]/[0.06] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.17em] text-[#4557f6]">
+                <span className="size-1.5 rounded-full bg-[#4557f6] shadow-[0_0_0_4px_rgba(69,87,246,0.1)]" />
+                AI University · Classroom
+              </div>
+              <h1 className="max-w-[660px] text-[46px] font-semibold leading-[0.99] tracking-[-0.055em] text-[#172033] sm:text-[64px] lg:text-[68px]">
+                A complete course.
+                <span className="mt-2 block text-[#4557f6]">
+                  A classroom that guides you through it.
+                </span>
+              </h1>
+              <p className="mt-7 max-w-[555px] text-[17px] leading-7 text-[#626b7e] sm:text-[18px] sm:leading-8">
+                AIU Classroom is the learner-facing runtime for courses
+                generated by AI University. It loads the lectures, labs,
+                sources, and assessments into one path directed by the AI
+                class runner—then keeps every session moving toward mastery.
+              </p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <Link
+                  href="/signup"
+                  className="group inline-flex h-13 items-center justify-center gap-3 rounded-2xl bg-[#4557f6] px-6 text-sm font-semibold text-white shadow-[0_12px_28px_rgba(69,87,246,0.25)] transition hover:-translate-y-0.5 hover:bg-[#3548ee]"
+                >
+                  Enter the classroom
+                  <Icon
+                    name="arrow-right"
+                    className="size-[18px] transition-transform group-hover:translate-x-0.5"
+                  />
+                </Link>
+                <a
+                  href="#how-it-works"
+                  className="inline-flex h-13 items-center justify-center gap-3 rounded-2xl border border-[#172033]/10 bg-white/80 px-6 text-sm font-semibold text-[#263047] shadow-sm transition hover:border-[#172033]/20 hover:bg-white"
+                >
+                  <span className="grid size-7 place-items-center rounded-full bg-[#f0f1f6]">
+                    <Icon name="play" className="ml-0.5 size-3.5" />
+                  </span>
+                  See the walkthrough
+                </a>
+              </div>
+              <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-[#727b8d]">
+                <span className="inline-flex items-center gap-2">
+                  <Icon name="check" className="size-4 text-[#25a879]" />
+                  Source-grounded
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Icon name="check" className="size-4 text-[#25a879]" />
+                  Outcome-aligned
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Icon name="check" className="size-4 text-[#25a879]" />
+                  Built for real coursework
+                </span>
+              </div>
+            </div>
+
+            <HeroClassroomPreview />
+          </div>
+        </section>
+
+        <section className="border-y border-[#172033]/[0.07] bg-white/70">
+          <div className="mx-auto grid max-w-[1240px] gap-6 px-5 py-7 sm:px-8 md:grid-cols-[1fr_auto] md:items-center">
+            <p className="text-sm font-medium leading-6 text-[#697285]">
+              One connected learning path for every part of the course
+            </p>
+            <div className="flex flex-wrap gap-x-7 gap-y-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#3e4759] sm:gap-x-9">
+              {[
+                "Lectures",
+                "Assignments",
+                "Labs",
+                "Quizzes",
+                "Exams",
+                "Files",
+              ].map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="how-it-works"
+          className="scroll-mt-20 px-5 py-24 sm:px-8 lg:py-32"
+        >
+          <div className="mx-auto max-w-[1180px]">
+            <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
+              <div>
+                <p className="section-eyebrow">How it works</p>
+                <h2 className="mt-4 max-w-[440px] text-4xl font-semibold leading-[1.07] tracking-[-0.045em] sm:text-5xl">
+                  The course is the system.
+                </h2>
+              </div>
+              <p className="max-w-[610px] text-base leading-7 text-[#6a7385] lg:justify-self-end">
+                AIU is designed around deep, semester-length learning—not a
+                one-off chat answer. The classroom keeps every session,
+                resource, and checkpoint on the rails of the course.
+              </p>
+            </div>
+
+            <div className="mt-14 grid gap-4 md:grid-cols-3">
+              {platformFeatures.map((feature, index) => (
+                <article
+                  key={feature.title}
+                  className="group relative overflow-hidden rounded-[26px] border border-[#172033]/[0.08] bg-white p-7 shadow-[0_16px_50px_rgba(36,44,69,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_55px_rgba(36,44,69,0.09)]"
+                >
+                  <span className="absolute right-5 top-4 font-mono text-[11px] text-[#a9afbb]">
+                    0{index + 1}
+                  </span>
+                  <span className="grid size-11 place-items-center rounded-2xl bg-[#f1f2ff] text-[#4557f6] transition group-hover:bg-[#4557f6] group-hover:text-white">
+                    <Icon name={feature.icon} className="size-5" />
+                  </span>
+                  <p className="mt-8 text-[10px] font-bold uppercase tracking-[0.17em] text-[#697285]">
+                    {feature.eyebrow}
+                  </p>
+                  <h3 className="mt-3 text-xl font-semibold leading-7 tracking-[-0.025em]">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-6 text-[#70798b]">
+                    {feature.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="inside"
+          className="scroll-mt-20 bg-[#182136] px-5 py-24 text-white sm:px-8 lg:py-32"
+        >
+          <div className="mx-auto grid max-w-[1180px] gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+            <div>
+              <p className="section-eyebrow !text-[#91a0ff]">
+                Inside the classroom
+              </p>
+              <h2 className="mt-4 max-w-[500px] text-4xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-5xl">
+                Your next move is never buried.
+              </h2>
+              <p className="mt-6 max-w-[510px] text-base leading-7 text-[#adb7cb]">
+                Open the classroom and pick up exactly where the course left
+                off. Objectives, source focus, due work, and progress travel
+                with you from lecture to lab.
+              </p>
+              <ol className="mt-10 space-y-7">
+                {[
+                  [
+                    "01",
+                    "Load the session",
+                    "See today’s objectives, source material, and expected outcome.",
+                  ],
+                  [
+                    "02",
+                    "Learn with context",
+                    "Move through the lecture, diagrams, examples, and comprehension checks.",
+                  ],
+                  [
+                    "03",
+                    "Apply and progress",
+                    "Complete the lab or assessment, then unlock the next course step.",
+                  ],
+                ].map(([number, title, body]) => (
+                  <li key={number} className="flex gap-5">
+                    <span className="mt-0.5 font-mono text-xs font-semibold text-[#91a0ff]">
+                      {number}
+                    </span>
+                    <div>
+                      <h3 className="font-semibold">{title}</h3>
+                      <p className="mt-1 text-sm leading-6 text-[#8f9bb1]">
+                        {body}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <Link
+                href="/get-started"
+                className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-[#aeb8ff]"
+              >
+                Preview a lecture
+                <Icon name="arrow-right" className="size-4" />
+              </Link>
+            </div>
+
+            <LecturePreview />
+          </div>
+        </section>
+
+        <section
+          id="course"
+          className="scroll-mt-20 px-5 py-24 sm:px-8 lg:py-32"
+        >
+          <div className="mx-auto max-w-[1180px] overflow-hidden rounded-[32px] border border-[#172033]/[0.08] bg-white shadow-[0_24px_80px_rgba(35,43,66,0.08)]">
+            <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
+              <div className="relative overflow-hidden bg-[#eef0ff] p-8 sm:p-12">
+                <div className="blueprint-grid absolute inset-0 opacity-50" />
+                <div className="relative">
+                  <p className="section-eyebrow">Example course package</p>
+                  <h2 className="mt-5 max-w-[430px] text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-[42px]">
+                    Creature Collector RPG: Technical Design
+                  </h2>
+                  <p className="mt-5 max-w-[440px] text-sm leading-6 text-[#636d82]">
+                    A source-grounded journey from the high-level system map
+                    to concrete files, functions, data structures, state, and
+                    control flow.
+                  </p>
+                  <div className="mt-10 rounded-2xl border border-white/70 bg-white/70 p-5 backdrop-blur">
+                    <div className="flex items-center gap-3">
+                      <span className="grid size-10 place-items-center rounded-xl bg-[#172033] text-white">
+                        <Icon name="target" className="size-5" />
+                      </span>
+                      <div>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#697285]">
+                          Course thesis
+                        </p>
+                        <p className="mt-1 text-sm font-semibold">
+                          Learn the architecture. Trace the source. Build the
+                          system.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-8 sm:p-12">
+                <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#697285]">
+                      Complete course structure
+                    </p>
+                    <h3 className="mt-2 text-xl font-semibold">
+                      One package, ready to run.
+                    </h3>
+                  </div>
+                  <span className="w-fit rounded-full bg-[#e9f8f1] px-3 py-1.5 text-[11px] font-bold text-[#27835f]">
+                    Advanced · 24 weeks
+                  </span>
+                </div>
+                <div className="mt-8 grid grid-cols-2 gap-3">
+                  {coursePieces.map((piece) => (
+                    <div
+                      key={piece.label}
+                      className={`course-stat course-stat-${piece.tone}`}
+                    >
+                      <p className="text-3xl font-semibold tracking-[-0.04em]">
+                        {piece.value}
+                      </p>
+                      <p className="mt-1 text-xs font-medium text-[#6c7587]">
+                        {piece.label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-8 border-t border-[#172033]/[0.08] pt-7">
+                  <p className="text-xs font-semibold text-[#4e576a]">
+                    Eight connected module arcs
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {[
+                      "Runtime shell",
+                      "World systems",
+                      "Input & events",
+                      "Creature data",
+                      "Battle architecture",
+                      "UI systems",
+                      "Persistence & integration",
+                      "Comparison & verification",
+                    ].map((module) => (
+                      <span
+                        key={module}
+                        className="rounded-lg border border-[#172033]/[0.08] bg-[#fafafa] px-2.5 py-1.5 text-[11px] font-medium text-[#687184]"
+                      >
+                        {module}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <Link
+                  href="/get-started"
+                  className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#172033] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2a3650]"
+                >
+                  Open example classroom
+                  <Icon name="arrow-up-right" className="size-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="px-5 pb-24 sm:px-8 lg:pb-32">
+          <div className="relative mx-auto max-w-[1180px] overflow-hidden rounded-[32px] bg-[#4557f6] px-7 py-14 text-center text-white shadow-[0_24px_60px_rgba(69,87,246,0.22)] sm:px-12 sm:py-16">
+            <div className="cta-grid pointer-events-none absolute inset-0 opacity-20" />
+            <div className="relative mx-auto max-w-[690px]">
+              <BrandMark className="mx-auto !bg-white !text-[#4557f6] !shadow-none" />
+              <h2 className="mt-6 text-3xl font-semibold tracking-[-0.04em] sm:text-[44px] sm:leading-[1.08]">
+                See the classroom before the first bell.
+              </h2>
+              <p className="mx-auto mt-4 max-w-[590px] text-sm leading-6 text-[#dce0ff] sm:text-base">
+                Walk through the learner experience—from course dashboard to
+                lecture, lab, assignment, and final.
+              </p>
+              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                <Link
+                  href="/signup"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-[#3446dd] transition hover:-translate-y-0.5"
+                >
+                  Create a walkthrough account
+                  <Icon name="arrow-right" className="size-4" />
+                </Link>
+                <Link
+                  href="/signin"
+                  className="inline-flex h-12 items-center justify-center rounded-xl border border-white/20 bg-white/10 px-6 text-sm font-semibold text-white transition hover:bg-white/15"
+                >
+                  Sign in instead
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
+
+      <footer className="border-t border-[#172033]/[0.07] bg-white">
+        <div className="mx-auto flex max-w-[1240px] flex-col gap-5 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between">
+          <Brand />
+          <p className="text-xs leading-5 text-[#8a92a1]">
+            A learner-facing classroom for AI University course packages.
+          </p>
+          <div className="flex gap-6 text-xs font-semibold text-[#687184]">
+            <Link href="/signin" className="hover:text-[#172033]">
+              Sign in
+            </Link>
+            <Link href="/get-started" className="hover:text-[#172033]">
+              Classroom demo
+            </Link>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function HeroClassroomPreview() {
+  return (
+    <div className="relative mx-auto w-full max-w-[650px] lg:ml-auto">
+      <div className="absolute -left-3 top-[18%] z-20 hidden items-center gap-2 rounded-xl border border-white bg-white px-3 py-2.5 text-[11px] font-semibold text-[#354057] shadow-[0_12px_30px_rgba(40,49,73,0.15)] sm:flex">
+        <span className="grid size-7 place-items-center rounded-lg bg-[#e9f8f1] text-[#249069]">
+          <Icon name="check" className="size-4" />
+        </span>
+        Course path loaded
+      </div>
+      <div className="absolute -right-2 bottom-[12%] z-20 hidden w-[166px] rounded-xl border border-white bg-white p-3 shadow-[0_12px_30px_rgba(40,49,73,0.15)] sm:block">
+        <div className="flex items-center justify-between text-[10px] font-semibold text-[#7d8596]">
+          <span>Week progress</span>
+          <span className="text-[#4557f6]">3 / 4</span>
+        </div>
+        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#edf0f5]">
+          <div className="h-full w-3/4 rounded-full bg-[#4557f6]" />
+        </div>
+      </div>
+
+      <div className="relative rounded-[28px] border border-[#172033]/10 bg-[#172033] p-2.5 shadow-[0_30px_80px_rgba(31,40,62,0.24)] sm:p-3">
+        <div className="overflow-hidden rounded-[20px] bg-[#f6f7fa]">
+          <div className="flex h-11 items-center gap-1.5 border-b border-[#172033]/[0.07] bg-white px-4">
+            <span className="size-2 rounded-full bg-[#ff8d82]" />
+            <span className="size-2 rounded-full bg-[#f4c863]" />
+            <span className="size-2 rounded-full bg-[#74c99f]" />
+            <div className="ml-3 h-5 flex-1 rounded-md bg-[#f1f2f5]" />
+          </div>
+          <div className="grid min-h-[390px] grid-cols-[54px_1fr] sm:min-h-[440px] sm:grid-cols-[154px_1fr]">
+            <aside className="border-r border-[#172033]/[0.06] bg-[#1c263c] px-2 py-4 sm:px-3">
+              <div className="mb-5 flex items-center gap-2 px-1 sm:px-2">
+                <BrandMark className="!size-7 !rounded-lg !shadow-none" />
+                <span className="hidden text-[9px] font-bold uppercase tracking-[0.14em] text-white sm:inline">
+                  Classroom
+                </span>
+              </div>
+              <div className="space-y-1">
+                {[
+                  ["dashboard", "Dashboard", true],
+                  ["lecture", "Lecture", false],
+                  ["assignments", "Assignments", false],
+                  ["labs", "Labs", false],
+                  ["quizzes", "Quizzes", false],
+                  ["files", "Files", false],
+                ].map(([icon, label, active]) => (
+                  <div
+                    key={label as string}
+                    className={`flex h-8 items-center gap-2 rounded-lg px-2 text-[9px] font-medium ${
+                      active
+                        ? "bg-white/10 text-white"
+                        : "text-[#8e9ab1]"
+                    }`}
+                  >
+                    <Icon name={icon as IconName} className="size-3.5 shrink-0" />
+                    <span className="hidden sm:inline">{label}</span>
+                  </div>
+                ))}
+              </div>
+            </aside>
+            <div className="overflow-hidden p-4 sm:p-6">
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#949baa]">
+                    Wednesday, Week 07
+                  </p>
+                  <h3 className="mt-1.5 text-lg font-semibold tracking-[-0.03em] sm:text-xl">
+                    Welcome back, Alex.
+                  </h3>
+                </div>
+                <span className="grid size-8 place-items-center rounded-full bg-[#e9e8ff] text-[9px] font-bold text-[#4557f6]">
+                  AM
+                </span>
+              </div>
+              <div className="mt-5 rounded-2xl bg-[#4557f6] p-4 text-white sm:p-5">
+                <div className="flex items-center gap-2 text-[8px] font-bold uppercase tracking-[0.15em] text-[#cbd0ff]">
+                  <span className="size-1.5 rounded-full bg-[#f8bd52]" />
+                  Continue learning
+                </div>
+                <p className="mt-3 text-[15px] font-semibold leading-5 sm:text-[17px]">
+                  Object Events & Map Triggers
+                </p>
+                <p className="mt-1 text-[9px] text-[#d6d9ff]">
+                  Lecture 13 · 2 hours · 4 objectives
+                </p>
+                <div className="mt-4 flex items-center justify-between">
+                  <div className="flex -space-x-1.5">
+                    {["#91a0ff", "#f6bf55", "#72c59c"].map((color) => (
+                      <span
+                        key={color}
+                        className="size-5 rounded-full border-2 border-[#4557f6]"
+                        style={{ backgroundColor: color }}
+                      />
+                    ))}
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-[9px] font-bold text-[#3547dd]">
+                    Join lecture
+                    <Icon name="arrow-right" className="size-3" />
+                  </span>
+                </div>
+              </div>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-[#172033]/[0.07] bg-white p-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[9px] font-bold text-[#50596c]">
+                      Due soon
+                    </span>
+                    <span className="rounded bg-[#fff2db] px-1.5 py-0.5 text-[7px] font-bold text-[#a96815]">
+                      2 ITEMS
+                    </span>
+                  </div>
+                  <p className="mt-3 text-[10px] font-semibold">
+                    Story flow trace
+                  </p>
+                  <p className="mt-1 text-[8px] text-[#8b93a2]">
+                    Tomorrow · 11:59 PM
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[#172033]/[0.07] bg-white p-3">
+                  <span className="text-[9px] font-bold text-[#50596c]">
+                    Module progress
+                  </span>
+                  <div className="mt-3 flex items-end gap-1">
+                    {[45, 66, 82, 60, 72].map((height, index) => (
+                      <span
+                        key={height}
+                        className={`w-2 rounded-sm ${index === 2 ? "bg-[#4557f6]" : "bg-[#dfe2ea]"}`}
+                        style={{ height: `${height / 2.8}px` }}
+                      />
+                    ))}
+                    <span className="ml-auto text-sm font-semibold">62%</span>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-4 rounded-xl border border-[#172033]/[0.07] bg-white p-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[9px] font-bold text-[#50596c]">
+                    This week
+                  </span>
+                  <span className="text-[8px] text-[#8a92a2]">3 of 4 complete</span>
+                </div>
+                <div className="mt-2.5 flex gap-1.5">
+                  {[true, true, true, false].map((complete, index) => (
+                    <span
+                      key={index}
+                      className={`h-1.5 flex-1 rounded-full ${
+                        complete ? "bg-[#4557f6]" : "bg-[#e6e8ee]"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LecturePreview() {
+  return (
+    <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#222e47] shadow-[0_24px_70px_rgba(6,11,23,0.28)]">
+      <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+        <div className="flex items-center gap-3">
+          <span className="flex items-center gap-1.5 rounded-full bg-[#f05b62]/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.13em] text-[#ff9398]">
+            <span className="size-1.5 animate-pulse rounded-full bg-[#ff6b73]" />
+            Session ready
+          </span>
+          <span className="text-[10px] font-medium text-[#8d99ae]">
+            Week 07 · Lecture 13
+          </span>
+        </div>
+        <Icon name="settings" className="size-4 text-[#7c899f]" />
+      </div>
+      <div className="grid min-h-[420px] sm:grid-cols-[1fr_190px]">
+        <div className="p-5 sm:p-7">
+          <div className="relative overflow-hidden rounded-2xl bg-[#111a2b] p-6 sm:min-h-[245px]">
+            <div className="blueprint-dark-grid absolute inset-0 opacity-40" />
+            <div className="relative">
+              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-[#91a0ff]">
+                On the board · Event flow
+              </p>
+              <div className="mt-8 flex items-center gap-2 sm:gap-3">
+                {[
+                  ["Input", "#5367ff"],
+                  ["Callback", "#f2b74e"],
+                  ["State", "#4fbe8a"],
+                ].map(([label, color], index) => (
+                  <div key={label} className="contents">
+                    <span
+                      className="rounded-lg border px-3 py-2 text-[9px] font-semibold sm:px-4 sm:text-[10px]"
+                      style={{
+                        borderColor: `${color}66`,
+                        backgroundColor: `${color}18`,
+                        color,
+                      }}
+                    >
+                      {label}
+                    </span>
+                    {index < 2 && (
+                      <Icon
+                        name="arrow-right"
+                        className="size-3.5 text-[#58657c]"
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+              <div className="mt-8 border-l-2 border-[#4557f6] pl-4">
+                <p className="text-xs font-semibold leading-5 text-[#e7eaf1]">
+                  Trace control flow before interpreting behavior.
+                </p>
+                <p className="mt-1 text-[10px] leading-4 text-[#7f8ba2]">
+                  Start at the input handler, follow the callback, then inspect
+                  the state mutation.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#19243a] p-3">
+            <span className="grid size-9 place-items-center rounded-full bg-[#4557f6] text-xs font-bold">
+              AI
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] font-semibold">AIU Professor</p>
+              <p className="truncate text-[9px] text-[#8c98ad]">
+                Opening concept · 06:42 of 22:00
+              </p>
+            </div>
+            <div className="flex items-end gap-0.5">
+              {[8, 13, 7, 16, 10, 5, 12].map((height, index) => (
+                <span
+                  key={index}
+                  className="w-0.5 rounded-full bg-[#91a0ff]"
+                  style={{ height }}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+        <aside className="hidden border-l border-white/10 p-4 sm:block">
+          <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#7f8ca3]">
+            Session plan
+          </p>
+          <div className="mt-4 space-y-4">
+            {[
+              ["Opening", true, "6 min"],
+              ["Core concepts", true, "22 min"],
+              ["Source trace", false, "28 min"],
+              ["Check understanding", false, "10 min"],
+              ["Recap", false, "6 min"],
+            ].map(([label, active, time], index) => (
+              <div key={label as string} className="flex gap-2.5">
+                <span
+                  className={`mt-0.5 grid size-4 shrink-0 place-items-center rounded-full text-[7px] ${
+                    active
+                      ? "bg-[#4557f6] text-white"
+                      : "border border-[#526078] text-[#6f7b91]"
+                  }`}
+                >
+                  {index + 1}
+                </span>
+                <div>
+                  <p
+                    className={`text-[10px] font-semibold ${
+                      active ? "text-white" : "text-[#8f9bb0]"
+                    }`}
+                  >
+                    {label}
+                  </p>
+                  <p className="mt-0.5 text-[8px] text-[#68758b]">{time}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <Link
+            href="/get-started"
+            className="mt-7 block w-full rounded-lg border border-white/10 bg-white/[0.04] px-2 py-2.5 text-center text-[9px] font-semibold text-[#aeb8ca] transition hover:bg-white/[0.08]"
+          >
+            View objectives
+          </Link>
+        </aside>
+      </div>
     </div>
   );
 }
